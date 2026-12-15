@@ -29,7 +29,7 @@ exports[`usecoord > --skill > has a stable outline 1`] = `
 ## Transforms — multi-view linking
 ### \`usecoord link-views <type> --views <uid> [<uid> ...] [--scope <name>] [--value <json>]\`
 ### \`usecoord link-views-by-object --views <uid> [<uid> ...] --input <json> [--no-meta] [--scope-prefix <p>]\`
-#### The \`{"$CL": ...}\` sentinel
+#### The \`{"$level": ...}\` sentinel
 ## Transforms — passthrough
 ### \`usecoord print\`
 ### \`usecoord validate\`
@@ -417,7 +417,7 @@ stdout:
   
   arguments:
     --views <uid> [<uid> ...]  The UIDs of the views to link.
-    --input <json>             The (potentially nested) coordination input object. Use {"$CL": ...} for a nested coordination level.
+    --input <json>             The (potentially nested) coordination input object. Use {"$level": ...} for a nested coordination level.
     --no-meta                  Attach scopes directly to views instead of via meta-coordination.
     --scope-prefix <p>         A prefix for all generated scope names.
 exit code: 0
@@ -565,7 +565,7 @@ exit code: 0
 `;
 
 exports[`usecoord > link-views-by-object > attaches the scopes directly to the views with --no-meta 1`] = `
-"$ usecoord link-views-by-object --views spatial --input '{"spatialImageLayer":{"$CL":[{"fileUid":"my-image","spatialLayerVisible":true,"spatialImageChannel":{"$CL":[{"spatialTargetC":0,"spatialChannelColor":[255,0,0]},{"spatialTargetC":1,"spatialChannelColor":[0,255,0]}]}}]}}' --no-meta
+"$ usecoord link-views-by-object --views spatial --input '{"spatialImageLayer":{"$level":[{"fileUid":"my-image","spatialLayerVisible":true,"spatialImageChannel":{"$level":[{"spatialTargetC":0,"spatialChannelColor":[255,0,0]},{"spatialTargetC":1,"spatialChannelColor":[0,255,0]}]}}]}}' --no-meta
 stdout:
   {
     "coordinationSpace": {
@@ -659,9 +659,9 @@ exit code: 1
 "
 `;
 
-exports[`usecoord > link-views-by-object > errors when the $CL sentinel has sibling keys 1`] = `
-"$ usecoord link-views-by-object --views v1 --input '{"spatialImageLayer":{"$CL":[{"fileUid":"a"}],"other":1}}'
-  stderr| usecoord link-views-by-object: "$CL" must be the only key of the object which contains it
+exports[`usecoord > link-views-by-object > errors when the $level sentinel has sibling keys 1`] = `
+"$ usecoord link-views-by-object --views v1 --input '{"spatialImageLayer":{"$level":[{"fileUid":"a"}],"other":1}}'
+  stderr| usecoord link-views-by-object: "$level" must be the only key of the object which contains it
   exit code| 1
 stdout:
   (empty)
@@ -669,9 +669,9 @@ exit code: 1
 "
 `;
 
-exports[`usecoord > link-views-by-object > errors when the $CL sentinel value is not an object 1`] = `
-"$ usecoord link-views-by-object --views v1 --input '{"spatialImageLayer":{"$CL":10}}'
-  stderr| usecoord link-views-by-object: expected the value of "$CL" to be an object or an array of objects
+exports[`usecoord > link-views-by-object > errors when the $level sentinel value is not an object 1`] = `
+"$ usecoord link-views-by-object --views v1 --input '{"spatialImageLayer":{"$level":10}}'
+  stderr| usecoord link-views-by-object: expected the value of "$level" to be an object or an array of objects
   exit code| 1
 stdout:
   (empty)
@@ -728,7 +728,7 @@ exit code: 0
 exports[`usecoord > link-views-by-object > sets up meta-coordination across views 1`] = `
 "$ usecoord init
 $ usecoord add-view spatial
-$ usecoord link-views-by-object --views spatial lc --input '{"spatialImageLayer":{"$CL":[{"fileUid":"my-image","spatialLayerVisible":true,"spatialImageChannel":{"$CL":[{"spatialTargetC":0,"spatialChannelColor":[255,0,0]},{"spatialTargetC":1,"spatialChannelColor":[0,255,0]}]}}]}}'
+$ usecoord link-views-by-object --views spatial lc --input '{"spatialImageLayer":{"$level":[{"fileUid":"my-image","spatialLayerVisible":true,"spatialImageChannel":{"$level":[{"spatialTargetC":0,"spatialChannelColor":[255,0,0]},{"spatialTargetC":1,"spatialChannelColor":[0,255,0]}]}}]}}'
 stdout:
   {
     "coordinationSpace": {
