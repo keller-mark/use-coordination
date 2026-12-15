@@ -1,4 +1,19 @@
 
+## 2.0.1
+
+### Patch Changes
+
+- Add a CLI. (`@use-coordination/cli`) ([#111](https://github.com/keller-mark/use-coordination/pull/111))
+
+- Add multi-level concise JSON approach with sentinel keys. (`@use-coordination/config`) ([#115](https://github.com/keller-mark/use-coordination/pull/115))
+
+- Fix externalization of react and react-dom. (`use-coordination`) ([#108](https://github.com/keller-mark/use-coordination/pull/108))
+
+- Upgrade node version for gh actions. (`docs`) ([#109](https://github.com/keller-mark/use-coordination/pull/109))
+
+- Support view.coordinationValues. (`@use-coordination/types`) ([#114](https://github.com/keller-mark/use-coordination/pull/114))
+
+
 ## 2.0.0
 
 ### Major Changes
