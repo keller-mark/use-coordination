@@ -266,7 +266,6 @@ describe('src/multilevel-helpers.js', () => {
 
     it('errors when there are multiple sentinel keys', () => {
       expect(() => expandMultiLevelObject({
-        // @ts-expect-error Testing runtime validation.
         embeddingZoom: { $value: 10, $scope: 'A' },
       })).toThrow(/to contain only one of the keys/);
     });
