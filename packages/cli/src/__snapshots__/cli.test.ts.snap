@@ -359,44 +359,49 @@ exports[`usecoord > help > prints the global help 1`] = `
 "$ usecoord --help
 stdout:
   usecoord — build and edit use-coordination specs.
-
+  
   usecoord is a stateless filter: unless noted, each command reads a spec
   from stdin (an empty spec if stdin is empty) and writes to stdout.
   Transforms emit the resulting spec; queries emit information and end a pipeline.
-
+  
   usage: usecoord <command> [args...]
-
+  
   Creation:
-    init                     Emit a fresh empty spec, ignoring stdin.
-
+    init                           Emit a fresh empty spec, ignoring stdin.
+  
   Transforms — views:
-    add-view                 Add a view with no scopes attached. No-op if it already exists.
-    remove-view              Remove a view. No-op if absent.
-
+    add-view                       Add a view with no scopes attached. No-op if it already exists.
+    remove-view                    Remove a view. No-op if absent.
+  
   Transforms — coordination space:
-    add-coordination         Add a scope of a coordination type.
-    set-coordination-value   Upsert a scope's value, creating the scope if needed.
-    remove-coordination      Remove a scope, dropping its type if it becomes empty. No-op if absent.
-
+    add-coordination               Add a scope of a coordination type.
+    set-coordination-value         Upsert a scope's value, creating the scope if needed.
+    remove-coordination            Remove a scope, dropping its type if it becomes empty. No-op if absent.
+  
   Transforms — wiring views to scopes:
-    use-coordination         Map a view to a scope of a coordination type.
-    unuse-coordination       Remove a coordination type from a view's coordinationScopes. No-op if absent.
-
+    use-coordination               Map a view to a scope of a coordination type.
+    unuse-coordination             Remove a coordination type from a view's coordinationScopes. No-op if absent.
+  
+  Transforms — view-level values:
+    set-view-coordination-value    Set a value on a view directly, without a scope as an intermediary.
+    unset-view-coordination-value  Remove a coordination type from a view's coordinationValues. No-op if absent.
+  
   Transforms — multi-view linking:
-    link-views               Create a shared scope of a coordination type and attach it to every named view.
-    link-views-by-object     Set up multi-level and/or meta-coordination across the named views.
-
+    link-views                     Create a shared scope of a coordination type and attach it to every named view.
+    link-views-by-object           Set up multi-level and/or meta-coordination across the named views.
+  
   Transforms — passthrough:
-    print                    Re-emit the spec, normalized and pretty-printed.
-    validate                 Validate against the JSON schema, passing the spec through unchanged.
-
+    print                          Re-emit the spec, normalized and pretty-printed.
+    validate                       Validate against the JSON schema, passing the spec through unchanged.
+  
   Queries:
-    list-views               Emit one view UID per line.
-    get-view                 Emit a view's mapping object as JSON.
-    list-coordination-types  Emit one coordination type per line.
-    list-scopes              Emit one scope name of a coordination type per line.
-    get-coordination-value   Emit a scope's value as JSON.
-
+    list-views                     Emit one view UID per line.
+    get-view                       Emit a view's mapping object as JSON.
+    list-coordination-types        Emit one coordination type per line.
+    list-scopes                    Emit one scope name of a coordination type per line.
+    get-coordination-value         Emit a scope's value as JSON.
+    get-view-coordination-value    Emit a value from a view's coordinationValues as JSON.
+  
   Run "usecoord <command> --help" for the arguments of one command.
   Run "usecoord --skill" for the full reference document (markdown).
 exit code: 0
@@ -407,9 +412,9 @@ exports[`usecoord > help > prints the help of one command 1`] = `
 "$ usecoord link-views-by-object --help
 stdout:
   Set up multi-level and/or meta-coordination across the named views.
-
+  
   usage: usecoord link-views-by-object --views <uid> [<uid> ...] --input <json> [--no-meta] [--scope-prefix <p>]
-
+  
   arguments:
     --views <uid> [<uid> ...]  The UIDs of the views to link.
     --input <json>             The (potentially nested) coordination input object. Use {"$level": ...} for a nested coordination level.
@@ -423,9 +428,9 @@ exports[`usecoord > help > prints the help of one command via the help command 1
 "$ usecoord help add-coordination
 stdout:
   Add a scope of a coordination type.
-
+  
   usage: usecoord add-coordination <type> [--scope <name>] [--value <json>]
-
+  
   arguments:
     <type>          The coordination type.
     --scope <name>  The coordination scope name. Auto-named when omitted.
